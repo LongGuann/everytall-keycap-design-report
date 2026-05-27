@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+@page {
+    size: A4;
+    margin: 2cm 2.2cm;
+}
+body {
+    font-family: 'Droid Sans Fallback', sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #333;
+}
+h1 { font-size: 20pt; color: #1a1a2e; border-bottom: 3px solid #e94560; padding-bottom: 8px; margin-top: 30px; }
+h2 { font-size: 16pt; color: #16213e; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px; }
+h3 { font-size: 13pt; color: #0f3460; margin-top: 20px; }
+h4 { font-size: 11pt; color: #555; margin-top: 15px; }
+p { margin: 8px 0; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 10pt; }
+th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+th { background-color: #f0f0f5; font-weight: bold; }
+tr:nth-child(even) { background-color: #fafafa; }
+code { background-color: #f5f5f5; padding: 1px 4px; border-radius: 3px; font-size: 9pt; }
+pre { background-color: #f8f8f8; border: 1px solid #e0e0e0; padding: 10px; border-radius: 4px; font-size: 9pt; overflow-x: auto; line-height: 1.4; }
+pre code { background: none; padding: 0; }
+blockquote { border-left: 4px solid #e94560; padding-left: 15px; margin: 15px 0; color: #555; background: #fafafa; }
+ul, ol { margin: 8px 0; padding-left: 25px; }
+li { margin: 4px 0; }
+hr { border: none; border-top: 2px solid #eee; margin: 25px 0; }
+strong { color: #1a1a2e; }
+em { color: #e94560; }
+table { page-break-inside: avoid; }
+pre { page-break-inside: avoid; }
+h2, h3 { page-break-after: avoid; }
+</style>
+</head>
+<body>
+<h1 id="ai">AI 自动化二次元角色键帽设计 —— 可行性分析与实施计划书</h1>
+<blockquote>
+<p>版本：v2.0 | 日期：2026-05-27 | 状态：方案确认（角色特征提取 &amp; 键帽设计章节已深度扩展）</p>
+</blockquote>
+<hr />
+<h2 id="_1">目录</h2>
+<ol>
+<li><a href="#1-项目概述">项目概述</a></li>
+<li><a href="#2-可行性分析">可行性分析</a></li>
+<li><a href="#3-核心技术路线ai-design--traditional-manufacturing">核心技术路线：AI设计 + 传统制造</a></li>
+<li><a href="#4-分阶段实施计划">分阶段实施计划</a></li>
+<li><a href="#5-模块一角色特征提取引擎深度版">模块一：角色特征提取引擎（深度版）</a></li>
+<li><a href="#6-模块二键帽概念设计系统深度版">模块二：键帽概念设计系统（深度版）</a></li>
+<li><a href="#7-模块三技术文件生成管线">模块三：技术文件生成管线</a></li>
+<li><a href="#8-模块四工厂对接协议">模块四：工厂对接协议</a></li>
+<li><a href="#9-模块五ai-质检辅助系统">模块五：AI 质检辅助系统</a></li>
+<li><a href="#10-成本估算">成本估算</a></li>
+<li><a href="#11-风险与应对">风险与应对</a></li>
+<li><a href="#12-附录工具链与资源清单">附录：工具链与资源清单</a></li>
+</ol>
+<hr />
+<h2 id="1">1. 项目概述</h2>
+<h3 id="11">1.1 项目目标</h3>
+<p>构建一套 <strong>AI 驱动的半自动化键帽设计流水线</strong>，实现：</p>
+<ol>
+<li><strong>输入</strong>：用户提供的二次元角色图片 / 角色名称</li>
+<li><strong>加工</strong>：AI 自动提取角色特征（配色、纹样、符号元素、设计语言）</li>
+<li><strong>产出</strong>：可直接交付工厂的键帽设计稿（含渲染图、配色规范、技术文件）</li>
+<li><strong>制造</strong>：经由传统键帽制造工艺（热升华 / 双色注塑）落地为实体键帽</li>
+</ol>
+<h3 id="12">1.2 核心价值主张</h3>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>传统做法</th>
+<th>AI增强方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色分析</td>
+<td>设计师手动看设定集、截图取色</td>
+<td>AI 秒级提取主色调、辅助色、点缀色 + 关键符号 + 设计语言报告</td>
+</tr>
+<tr>
+<td>概念设计</td>
+<td>手绘/PS 做 3-5 版草稿</td>
+<td>AI 生成 20+ 版概念渲染，覆盖不同键位布局和光照效果</td>
+</tr>
+<tr>
+<td>配色方案</td>
+<td>凭经验配 Pantone 值</td>
+<td>AI 生成 3-5 套 Pantone 配色方案 + 色适应度评分</td>
+</tr>
+<tr>
+<td>技术文件</td>
+<td>手动测量键帽曲率、排版</td>
+<td>AI 辅助生成 SVG 套版 + 自动适配键位矩阵</td>
+</tr>
+<tr>
+<td>沟通成本</td>
+<td>与工厂反复对稿</td>
+<td>输出标准化文件包，含工厂直接可用的制版文件</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13">1.3 适用范围</h3>
+<ul>
+<li><strong>键帽类型</strong>：主题键帽套装（全键/部分键）、个性键帽（Artisan）</li>
+<li><strong>制造工艺</strong>：热升华（Dye-Sub）为主、双色注塑（Double-Shot）为辅、UV 印刷为补充</li>
+<li><strong>键帽规格</strong>：标准 OEM / Cherry 高度，适配 61键 / 87键 / 104键 配列</li>
+<li><strong>角色风格</strong>：不限（日系二次元 / 国产二次元 / 虚拟偶像 均支持）</li>
+</ul>
+<hr />
+<h2 id="2">2. 可行性分析</h2>
+<h3 id="21">2.1 总体判断</h3>
+<blockquote>
+<p><strong>评级：高度可行 (Feasibility: HIGH)</strong></p>
+</blockquote>
+<p>2026 年这个时间节点，AI 设计键帽的技术栈已经成熟。关键验证点包括：</p>
+<ul>
+<li><strong>Meshy Creative Lab（2026 年 TCT Asia 首发）</strong>：全球首个 AI 3D 建模到物理交付平台，键帽定制是核心功能之一</li>
+<li><strong>《漆曜键境》项目（2026.05）</strong>：使用 GPT-Image 2 完成全流程 AI 键帽设计，获国奖级竞赛认可</li>
+<li><strong>Keyreative 热升华+技术</strong>：混合 PBT 双色注塑 + 热升华，为 AI 设计的复杂图案提供制造基础</li>
+<li><strong>Python 激光雕刻系统（2026）</strong>：开源方案 0.5 RMB/颗，曲面映射算法已解决球形键帽适配问题</li>
+</ul>
+<h3 id="22">2.2 各环节可行性评分</h3>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>评分</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色特征提取（色彩/元素/符号）</td>
+<td>★★★★★</td>
+<td>多模态 AI 对二次元视觉特征提取已达实用级</td>
+</tr>
+<tr>
+<td>键帽布局与配列规划</td>
+<td>★★★★★</td>
+<td>标准配列（61/87/104键）的键位规划可完全模板化</td>
+</tr>
+<tr>
+<td>主题配色方案生成</td>
+<td>★★★★★</td>
+<td>AI 色彩理论应用已成熟，Pantone 匹配可自动化</td>
+</tr>
+<tr>
+<td>2D 渲染图生成</td>
+<td>★★★★★</td>
+<td>Midjourney / SD / DALL-E 均可高质量完成</td>
+</tr>
+<tr>
+<td>SVG 矢量文件输出</td>
+<td>★★★★☆</td>
+<td>已有方案，但复杂曲面适配需人工微调</td>
+</tr>
+<tr>
+<td>AI 生成 3D 键帽模型</td>
+<td>★★★★☆</td>
+<td>Meshy 等平台支持，但精细雕刻需迭代优化</td>
+</tr>
+<tr>
+<td>工厂技术文件包（刀模/定位/色卡）</td>
+<td>★★★☆☆</td>
+<td>需人工审核 + 工厂确认，AI 可辅助但不可全权</td>
+</tr>
+<tr>
+<td>批量制造一致性</td>
+<td>★★★★★</td>
+<td>传统热升华/注塑工艺成熟，良率高</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23">2.3 关键瓶颈</h3>
+<div class="codehilite"><pre><span></span><code>人机协作边界（瓶颈区域）
+┌──────────────────────────────────────────────────┐
+│  ✅ AI主导           │  ⚠️ AI辅助+人工审核  │  ❌ 人工主导 │
+├──────────────────────────────────────────────────┤
+│ 角色特征提取          │ SVG矢量文件生成       │ 模具调试    │
+│ 配色方案输出          │ 3D模型精修            │ 色彩校准打样 │
+│ 概念渲染生成          │ 技术文件包整合        │ 批量质检    │
+│ 键位布局模板          │ 工厂沟通文件翻译      │            │
+└──────────────────────────────────────────────────┘
+</code></pre></div>
+
+<p><strong>人工不可替代的环节</strong>：模具调试、色彩校准打样、批量质检。AI 的角色是<strong>大幅减少</strong>而非<strong>完全消除</strong>这些环节的工作量。</p>
+<hr />
+<h2 id="3-ai-design-traditional-manufacturing">3. 核心技术路线：AI Design + Traditional Manufacturing</h2>
+<h3 id="31">3.1 流水线总览</h3>
+<div class="codehilite"><pre><span></span><code>角色图片输入
+     │
+     ▼
+┌──────────────────────────────────────────────────────┐
+│  第一阶段：角色特征提取（AI 主导）                       │
+│  • 主色调提取 → Pantone 匹配 + 色彩关系分析             │
+│  • 关键符号/纹样识别 → SVG 分离 + 设计语言定义           │
+│  • 角色气质/意象关键词输出 → 设计语言说明书               │
+│  输出：角色视觉档案（.json / .md）                      │
+└──────────────────────────────────────────────────────┘
+     │
+     ▼
+┌──────────────────────────────────────────────────────┐
+│  第二阶段：键帽设计概念（AI 主导 + 人工选优）             │
+│  • 整体键帽套装配色方案（3-5 套 + 色适应评分）            │
+│  • 个性键帽图案设计（ESC / 空格 / 回车 / WASD）         │
+│  • 全键位主题铺色图 + 分层图案                          │
+│  输出：概念渲染套图（.png / .psd）                      │
+└──────────────────────────────────────────────────────┘
+     │
+     ▼
+┌──────────────────────────────────────────────────────┐
+│  第三阶段：技术文件转化（AI 辅助 + 人工审核）             │
+│  • SVG 矢量键位图形生成                                 │
+│  • 热升华分色图层导出                                  │
+│  • 键帽曲率自适应映射                                  │
+│  输出：工厂技术文件包（.svg / .ai / 规格说明 .pdf）      │
+└──────────────────────────────────────────────────────┘
+     │
+     ▼
+┌──────────────────────────────────────────────────────┐
+│  第四阶段：打样 &amp; 量产（工厂主导 + AI 质检辅助）         │
+│  • 工厂打样 → 色彩校准 → 批量生产                       │
+│  • AI 辅助色差比对                                      │
+│  输出：实体键帽成品                                     │
+└──────────────────────────────────────────────────────┘
+</code></pre></div>
+
+<h3 id="32">3.2 推荐制造工艺优先级</h3>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>工艺</th>
+<th>适用场景</th>
+<th>色彩能力</th>
+<th>耐久度</th>
+<th>起订量</th>
+<th>单颗成本(批量)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>五面热升华 (Dye-Sub)</td>
+<td>主题套装全键</td>
+<td>全彩渐变</td>
+<td>高</td>
+<td>50-100颗</td>
+<td>\$0.18--0.45</td>
+</tr>
+<tr>
+<td>2</td>
+<td>双色注塑 (Double-Shot)</td>
+<td>基础字符键 + 背光</td>
+<td>2-4色</td>
+<td>极高</td>
+<td>500+颗</td>
+<td>\$0.20--0.50</td>
+</tr>
+<tr>
+<td>3</td>
+<td>UV 印刷 + 保护涂层</td>
+<td>高复杂度图案</td>
+<td>全彩</td>
+<td>中</td>
+<td>1颗起</td>
+<td>\$0.50--2.00</td>
+</tr>
+<tr>
+<td>补充</td>
+<td>热升华+ (Keyreative)</td>
+<td>混合工艺</td>
+<td>全彩+字符耐久</td>
+<td>极高</td>
+<td>视项目定</td>
+<td>中高价位</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4">4. 分阶段实施计划</h2>
+<h3 id="0-1">阶段零：基础建设（第 0--1 周）</h3>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>输出</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>确定参考角色</td>
+<td>角色清单</td>
+<td>选择 1-2 个二次元角色作为设计原型</td>
+</tr>
+<tr>
+<td>收集角色素材</td>
+<td>高清图集</td>
+<td>立绘、表情集、官方设定集、同人高质量参考</td>
+</tr>
+<tr>
+<td>确定键帽配列</td>
+<td>配列规格书</td>
+<td>例：Cherry MX + 87键 TKL + OEM 高度</td>
+</tr>
+<tr>
+<td>选定目标工厂</td>
+<td>工厂联系清单</td>
+<td>东莞科烁/南京富瑞奇/Keyreative 等</td>
+</tr>
+<tr>
+<td>搭建 AI 工具栈</td>
+<td>工具配置完成</td>
+<td>Midjourney + Photoshop + ComfyUI + SAM + Meshy</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-2">第一阶段：角色特征提取（第 1--2 周）</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>AI工具</th>
+<th>人工参与</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>角色图像上传与预处理（背景移除、直方图均衡化）</td>
+<td>Python/OpenCV + RMBG</td>
+<td>选图</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>自动提取主色调（5-8色）+ 色彩关系分析 + Pantone 匹配</td>
+<td>K-Means + Delta-E + CLIP</td>
+<td>审核</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>角色解剖分析：发色分区 / 瞳色 / 服装分层 / 配饰 / 皮肤</td>
+<td>SAM + GPT-Vision</td>
+<td>补充标注</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>关键符号/纹样识别与矢量分离</td>
+<td>SAM + CLIP + Vectorizer</td>
+<td>确认符号清单</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>设计语言说明书生成：风格标签、意象关键词、衍生图案建议</td>
+<td>LLM + GPT-Vision</td>
+<td>最终确认</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-4">第二阶段：键帽设计概念（第 2--4 周）</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>AI工具</th>
+<th>人工参与</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>基于角色档案生成 3 套配色方案（含色适应评分）</td>
+<td>Midjourney + LLM</td>
+<td>选 1 套</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>全键位主题铺色布局图（含alpha区/修饰键/功能键分区设计）</td>
+<td>Midjourney + PS</td>
+<td>微调</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>个性键帽设计（ESC / 空格 / 回车 / WASD 共 5-7 颗）</td>
+<td>Midjourney Inpainting</td>
+<td>精修</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>按键字符样式设计（与角色主题匹配的字体/符号替换）</td>
+<td>Font Generator + LLM</td>
+<td>审核</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>分层图案设计：底色 / 纹理 / 字符 / 装饰线</td>
+<td>ComfyUI + ControlNet</td>
+<td>确认</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>最终概念渲染图（含键盘整体效果 + 多角度展示）</td>
+<td>Midjourney + ComfyUI</td>
+<td>最终确认</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-6">第三阶段：技术文件转化（第 4--6 周）</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>AI工具</th>
+<th>人工参与</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>将概念图转为 SVG 矢量图形</td>
+<td>Vectorizer.AI + Illustrator</td>
+<td>检查曲线</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>按工厂模板进行键帽曲率适配</td>
+<td>Python 脚本 + DXF 模板</td>
+<td>验证</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>分色图层导出（每颗键帽的 CMYK 各层）</td>
+<td>Script + PS</td>
+<td>审核</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>在标准键帽模板上排布全键图案</td>
+<td>PS 动作 + 模板</td>
+<td>检查</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>生成《工厂技术文件包》</td>
+<td>整合所有输出</td>
+<td>终审</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-10">第四阶段：打样与量产（第 6--10 周）</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>周期</th>
+<th>人工参与</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>将文件包发送工厂评估</td>
+<td>3天</td>
+<td>沟通</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>工厂打样（首版样品 3-5 颗覆盖不同排 R1-R4）</td>
+<td>7天</td>
+<td>无</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>色彩校准（比对 Pantone 值与打样实物，\Delta E 控制）</td>
+<td>3天</td>
+<td>人工确认</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>批量生产（按起订量）</td>
+<td>10-15天</td>
+<td>无</td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>AI 辅助色差抽检</td>
+<td>2天</td>
+<td>审核</td>
+</tr>
+<tr>
+<td>4.6</td>
+<td>交付验收</td>
+<td>3天</td>
+<td>确认</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5">5. 模块一：角色特征提取引擎（深度版）</h2>
+<p>本模块是整个设计的<strong>灵魂</strong>——AI 对二次元角色的理解深度直接决定键帽主题的还原质量。</p>
+<h3 id="51">5.1 输入规范</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要求</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图片格式</td>
+<td>PNG / JPG / WebP</td>
+<td>推荐 PNG 无损</td>
+</tr>
+<tr>
+<td>分辨率</td>
+<td>\ge 1024 x 1024 px</td>
+<td>建议全身立绘 + 头像特写各一张</td>
+</tr>
+<tr>
+<td>数量</td>
+<td>2-5 张</td>
+<td>含全身图 + 面部特写 + 服装细节</td>
+</tr>
+<tr>
+<td>内容</td>
+<td>官方立绘/设定集为佳</td>
+<td>同人图需选高还原度作品</td>
+</tr>
+<tr>
+<td>辅助信息</td>
+<td>角色名称 + 作品来源</td>
+<td>用于 LLM 补充知识库检索</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 色彩提取管线</h3>
+<h4 id="521">5.2.1 算法流程</h4>
+<div class="codehilite"><pre><span></span><code>输入图像
+    │
+    ▼
+┌──────────────────────┐
+│ 预处理                 │
+│ • 背景移除 (RMBG 2.0)  │
+│ • 高斯模糊降噪          │
+│ • Lab 色彩空间转换      │
+└──────────────────────┘
+    │
+    ▼
+┌──────────────────────────────┐
+│ K-Means 聚类主色提取            │
+│ • k = 5~10 迭代聚类             │
+│ • 基于像素频次加权               │
+│ • 输出聚类中心 Lab 值            │
+└──────────────────────────────┘
+    │
+    ▼
+┌──────────────────────────────────┐
+│ 色彩角色标注                       │
+│ • CLIP + 语义分割交互标注           │
+│ • 标记：发色/瞳色/服装主色/点缀色  │
+│ • 去重合并近色（Delta-E &lt; 5）     │
+└──────────────────────────────────┘
+    │
+    ▼
+┌──────────────────────────────────────┐
+│ Pantone 匹配                          │
+│ • Delta-E 2000 色差公式               │
+│ • 在 Pantone TCX/TPG 色库中搜索最近邻 │
+│ • 输出匹配置信度评分                  │
+└──────────────────────────────────────┘
+    │
+    ▼
+┌──────────────────────────────────┐
+│ 色彩关系分析                       │
+│ • 色相角分布 → 主色调倾向           │
+│ • 互补/邻近/三角配色关系识别        │
+│ • 明度/饱和度分布 → 键帽应用建议    │
+└──────────────────────────────────┘
+</code></pre></div>
+
+<h4 id="522">5.2.2 二次元色彩特性分析</h4>
+<p>二次元角色的配色具有与真实摄影截然不同的特征，AI 需要特别处理：</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+<th>AI 处理策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高饱和度倾向</td>
+<td>二次元发色常使用极高饱和度（樱花粉、电光蓝）</td>
+<td>保留饱和度，避免 AI 自动降饱和</td>
+</tr>
+<tr>
+<td>有限色阶</td>
+<td>赛璐珞风格通常只使用 3-5 阶明度</td>
+<td>聚类时 k 值偏小（k=5~7），避免过分割</td>
+</tr>
+<tr>
+<td>高光/阴影独立</td>
+<td>二次元的头发高光常为独立色块而非渐变</td>
+<td>SAM 分割后单独提取高光色值</td>
+</tr>
+<tr>
+<td>肤色基准</td>
+<td>亚洲二次元肤色高度标准化（#FEE9D8 ~ #FCE4D6）</td>
+<td>自动识别并排除或保留为底色参考</td>
+</tr>
+<tr>
+<td>瞳色复杂性</td>
+<td>角色瞳孔常有星形/高光/渐变色等多层结构</td>
+<td>对眼部区域进行子区域分割提取</td>
+</tr>
+</tbody>
+</table>
+<h4 id="523">5.2.3 色彩提取输出示例</h4>
+<p>以"示例角色（和风巫女主题）"为例：</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span><span class="w"></span>
+<span class="w">  </span><span class="nt">&quot;character&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;示例角色&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">&quot;analysis_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-05-27&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">  </span><span class="nt">&quot;color_palette&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;summary&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">      </span><span class="nt">&quot;dominant_hue&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;暖红 (350-20 deg)&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">      </span><span class="nt">&quot;saturation_level&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;高 (75-85%)&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">      </span><span class="nt">&quot;value_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;中高 (60-85%)&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">      </span><span class="nt">&quot;color_harmony_type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;互补 + 邻近复合&quot;</span><span class="w"></span>
+<span class="w">    </span><span class="p">},</span><span class="w"></span>
+<span class="w">    </span><span class="nt">&quot;colors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"></span>
+<span class="w">      </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;primary_main&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;usage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;字母区底色 / 键帽主色&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;hex&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#D4295B&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;rgb&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">212</span><span class="p">,</span><span class="w"> </span><span class="mi">41</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;cmyk&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">85</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">17</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;pantone&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;best_match&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;18-1757 TCX (Viva Magenta)&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.92</span><span class="p">,</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;alternatives&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;18-1755 TCX&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;19-1955 TCX&quot;</span><span class="p">]</span><span class="w"></span>
+<span class="w">        </span><span class="p">},</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;和服主色调&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;area_percentage&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">32.5</span><span class="w"></span>
+<span class="w">      </span><span class="p">},</span><span class="w"></span>
+<span class="w">      </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;secondary&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;usage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;修饰键底色 / 装饰线条&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;hex&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#2D3047&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;rgb&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span><span class="w"> </span><span class="mi">71</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;cmyk&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">82</span><span class="p">,</span><span class="w"> </span><span class="mi">75</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;pantone&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;best_match&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;19-4013 TCX (Dark Navy)&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.88</span><span class="w"></span>
+<span class="w">        </span><span class="p">},</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;和服外褂 / 袖口&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;area_percentage&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">18.3</span><span class="w"></span>
+<span class="w">      </span><span class="p">},</span><span class="w"></span>
+<span class="w">      </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;accent_1&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;usage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;点缀元素 / 个性键帽底色&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;hex&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#FFD700&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;rgb&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mi">215</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;cmyk&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;pantone&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;best_match&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;14-0955 TCX (Spectra Yellow)&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.91</span><span class="w"></span>
+<span class="w">        </span><span class="p">},</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;发饰 / 金色装饰&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;area_percentage&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">5.2</span><span class="w"></span>
+<span class="w">      </span><span class="p">},</span><span class="w"></span>
+<span class="w">      </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;accent_2&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;usage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;高光 / 留白 / 字符色&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;hex&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#F5F0EB&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;rgb&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">245</span><span class="p">,</span><span class="w"> </span><span class="mi">240</span><span class="p">,</span><span class="w"> </span><span class="mi">235</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;cmyk&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;pantone&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;best_match&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;11-0601 TCX (Bright White)&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.95</span><span class="w"></span>
+<span class="w">        </span><span class="p">},</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;底色留白 / 高光&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;area_percentage&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">28.0</span><span class="w"></span>
+<span class="w">      </span><span class="p">},</span><span class="w"></span>
+<span class="w">      </span><span class="p">{</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;accent_3&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;usage&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;特殊功能键&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;hex&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#E8C4A0&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;rgb&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">232</span><span class="p">,</span><span class="w"> </span><span class="mi">196</span><span class="p">,</span><span class="w"> </span><span class="mi">160</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;cmyk&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;pantone&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;best_match&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;13-1009 TCX (Warm Sand)&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">          </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.84</span><span class="w"></span>
+<span class="w">        </span><span class="p">},</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;角色发色柔和部分&quot;</span><span class="p">,</span><span class="w"></span>
+<span class="w">        </span><span class="nt">&quot;area_percentage&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">8.5</span><span class="w"></span>
+<span class="w">      </span><span class="p">}</span><span class="w"></span>
+<span class="w">    </span><span class="p">]</span><span class="w"></span>
+<span class="w">  </span><span class="p">}</span><span class="w"></span>
+<span class="p">}</span><span class="w"></span>
+</code></pre></div>
+
+<h3 id="53">5.3 角色解剖分割</h3>
+<h4 id="531-sam">5.3.1 SAM 精细分割流程</h4>
+<p>使用 Meta SAM 2（2025 年更新版）进行分层分割：</p>
+<div class="codehilite"><pre><span></span><code>输入图像
+    │
+    ▼  (一) 粗分割
+┌───────────────────────────────────────┐
+│ 全图自动分割 → 获取所有独立语义区域      │
+│ 输出：50-200 个独立 Mask                │
+└───────────────────────────────────────┘
+    │
+    ▼  (二) 分组归类
+┌───────────────────────────────────────┐
+│ CLIP 零样本分类：                        │
+│ ┌─────────────────────────────────┐   │
+│ │ hair / eyes / face / skin      │   │
+│ │ outfit_upper / outfit_lower    │   │
+│ │ headwear / accessory / weapon  │   │
+│ │ hair_ornament / collar / ribbon│   │
+│ └─────────────────────────────────┘   │
+│ 合并同组 Mask，提取包围盒                │
+└───────────────────────────────────────┘
+    │
+    ▼  (三) 精提取
+┌───────────────────────────────────────┐
+│ 对以下关键区域进行子区域提取：            │
+│ • 头发 → 主发色 / 挑染 / 发尾过渡       │
+│ • 眼睛 → 瞳孔色 / 高光色 / 虹膜花纹    │
+│ • 服装 → 主布料 / 镶边 / 花纹          │
+│ • 配饰 → 独立提取每个装饰元素            │
+└───────────────────────────────────────┘
+</code></pre></div>
+
+<h4 id="532">5.3.2 角色纹样与符号识别</h4>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>检测方法</th>
+<th>示例</th>
+<th>键帽应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>服装纹样</td>
+<td>SAM + CLIP + OCR</td>
+<td>和服花纹、军服条纹、格子裙</td>
+<td>修饰键连续纹样</td>
+</tr>
+<tr>
+<td>角色专属符号</td>
+<td>CLIP 零样本分类</td>
+<td>神之眼、徽章、家族纹章</td>
+<td>个性键帽核心图案</td>
+</tr>
+<tr>
+<td>文字/字符</td>
+<td>OCR + 翻译</td>
+<td>服装上的日文/中文/英文</td>
+<td>替换 Ctrl/Alt 字符</td>
+</tr>
+<tr>
+<td>配饰形状</td>
+<td>SAM + 轮廓提取</td>
+<td>蝴蝶结、王冠、面具</td>
+<td>图案边框/装饰元素</td>
+</tr>
+<tr>
+<td>武器/道具</td>
+<td>SAM + CLIP 分类</td>
+<td>剑、法杖、乐器</td>
+<td>空格键横构图</td>
+</tr>
+</tbody>
+</table>
+<h4 id="533">5.3.3 符号矢量化处理</h4>
+<div class="codehilite"><pre><span></span><code>SAM Mask 输出
+    │
+    ▼
+┌──────────────────────┐
+│ 轮廓提取 (Canny Edge) │
+│ → 贝塞尔曲线拟合      │
+│ → 简化顶点 (Ramer-Douglas-Peucker) │
+└──────────────────────┘
+    │
+    ▼
+┌──────────────────────┐
+│ SVG 路径生成          │
+│ • 闭合路径填充         │
+│ • 关键点标注           │
+│ • 按设计层级分层        │
+└──────────────────────┘
+    │
+    ▼
+┌──────────────────────┐
+│ 设计适配             │
+│ • 缩放到键帽尺寸       │
+│ • 简化复杂细节         │
+│ (热升华最小线宽 0.3mm) │
+│ • 生成重复图案单元     │
+└──────────────────────┘
+</code></pre></div>
+
+<p>符号简化原则（面向键帽制造）：</p>
+<table>
+<thead>
+<tr>
+<th>原始符号复杂度</th>
+<th>简化策略</th>
+<th>保留关键特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 10 个顶点</td>
+<td>完整保留</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>10-50 个顶点</td>
+<td>删除 &lt; 1px 的细节</td>
+<td>主要轮廓 &gt; 90%</td>
+</tr>
+<tr>
+<td>&gt; 50 个顶点</td>
+<td>抽稀 + 人工审核</td>
+<td>视觉可识别即可</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54">5.4 设计语言说明书</h3>
+<p>角色特征提取的最终输出是一份结构化的<strong>设计语言说明书</strong>，为后续键帽设计提供完整的创作纲领：</p>
+<div class="codehilite"><pre><span></span><code><span class="gh"># 设计语言说明书：示例角色</span>
+
+<span class="gu">## 一、角色概要</span>
+<span class="k">-</span> 作品来源：[作品名称]
+<span class="k">-</span> 角色定位：主角 / 辅助 / 反派（影响键帽的气质取向）
+<span class="k">-</span> 核心意象：[3-5 个关键词，如：优雅、神秘、和风、月光、花]
+
+<span class="gu">## 二、色彩语言</span>
+<span class="k">-</span> 主色调系统：暖红 + 藏青（强烈对比，视觉冲击力强）
+<span class="k">-</span> 辅助色系统：金色 + 暖白（提升质感与层次）
+<span class="k">-</span> 色彩情绪：庄重中带有热情，适合高端/收藏级键帽定位
+<span class="k">-</span> 键帽应用建议：
+  <span class="k">-</span> 字母区：暖红底色 + 金色字符
+  <span class="k">-</span> 修饰键（Shift/Ctrl/Alt）：藏青底色 + 白色字符
+  <span class="k">-</span> 功能键（F1-F12）：渐变过渡
+  <span class="k">-</span> ESC / 回车：个性图案
+
+<span class="gu">## 三、图案符号库</span>
+| 符号 | 来源 | 抽象程度 | 键帽应用 |
+|------|------|---------|---------|
+| 樱花纹 | 服装花纹 | 中度抽象 | 修饰键连续纹样 |
+| 蝴蝶结 | 发饰 | 高保真 | ESC 个性键 |
+| 金色徽章 | 角色标志 | 高保真 | 回车键 |
+| 流水纹 | 和服下摆 | 高度抽象 | 空格键底纹 |
+
+<span class="gu">## 四、字体与排版方向</span>
+<span class="k">-</span> 标题字体：建议衬线字体（如 Noto Serif JP），体现和风气质
+<span class="k">-</span> 正文字体：无衬线（如 Noto Sans JP），保证可读性
+<span class="k">-</span> 特殊字符：部分键位可用日文假名替换英文（如 A → あ）
+
+<span class="gu">## 五、气质关键词（用于 Midjourney Prompt）</span>
+elegant, traditional Japanese, miko-inspired, warm crimson and navy,
+gold accents, cherry blossom motifs, silk texture, premium,
+collector edition, anime aesthetic, soft diffused lighting
+</code></pre></div>
+
+<h3 id="55">5.5 不同角色类型的提取策略</h3>
+<table>
+<thead>
+<tr>
+<th>角色类型</th>
+<th>色彩特点</th>
+<th>提取侧重</th>
+<th>示例策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>暖色系角色（火系/热血）</td>
+<td>红/橙/黄高饱和</td>
+<td>渐变层级提取</td>
+<td>适应热升华渐变色阶</td>
+</tr>
+<tr>
+<td>冷色系角色（冰系/冷静）</td>
+<td>蓝/紫/青</td>
+<td>通透感保留</td>
+<td>强调留白与负空间设计</td>
+</tr>
+<tr>
+<td>机械/科技风格</td>
+<td>高对比度、金属色</td>
+<td>矢量轮廓精确化</td>
+<td>线条简化后适配 UV 印刷</td>
+</tr>
+<tr>
+<td>和风/古典</td>
+<td>低饱和多色、纹样丰富</td>
+<td>纹样单元提取</td>
+<td>转为重复图案修饰键</td>
+</tr>
+<tr>
+<td>可爱/萌系</td>
+<td>粉彩/马卡龙色</td>
+<td>柔和边缘提取</td>
+<td>大色块 + 简单符号</td>
+</tr>
+<tr>
+<td>反派/暗黑</td>
+<td>黑/深紫/金/红</td>
+<td>高对比度保留</td>
+<td>强调金色点缀 + 黑暗底色</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6">6. 模块二：键帽概念设计系统（深度版）</h2>
+<p>本模块将角色视觉档案转化为可视化的键帽设计稿，是整个项目最富有创意和张力的环节。</p>
+<h3 id="61">6.1 键帽布局拓扑</h3>
+<h4 id="611-87-tkl">6.1.1 87键 TKL 布局分区</h4>
+<div class="codehilite"><pre><span></span><code><span class="err">┌─────────────────────────────────────────────────────┐</span><span class="w"></span>
+<span class="err">│</span><span class="w">  </span><span class="nt">R1</span><span class="o">:</span><span class="w">  </span><span class="nt">ESC</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="nt">F1</span><span class="err">│</span><span class="nt">F2</span><span class="err">│</span><span class="nt">F3</span><span class="err">│</span><span class="nt">F4</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="nt">F5</span><span class="err">│</span><span class="nt">F6</span><span class="err">│</span><span class="nt">F7</span><span class="err">│</span><span class="nt">F8</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="nt">F9</span><span class="err">│</span><span class="nt">F10</span><span class="err">│</span><span class="nt">F11</span><span class="err">│</span><span class="nt">F12</span><span class="w"> </span><span class="err">│</span><span class="w"></span>
+<span class="err">├─────────────────────────────────────────────────────┤</span><span class="w"></span>
+<span class="err">│</span><span class="w">  </span><span class="nt">R2</span><span class="o">:</span><span class="w">  </span><span class="err">`</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="nt">1</span><span class="err">│</span><span class="w"> </span><span class="nt">2</span><span class="err">│</span><span class="w"> </span><span class="nt">3</span><span class="err">│</span><span class="w"> </span><span class="nt">4</span><span class="err">│</span><span class="w"> </span><span class="nt">5</span><span class="err">│</span><span class="w"> </span><span class="nt">6</span><span class="err">│</span><span class="w"> </span><span class="nt">7</span><span class="err">│</span><span class="w"> </span><span class="nt">8</span><span class="err">│</span><span class="w"> </span><span class="nt">9</span><span class="err">│</span><span class="w"> </span><span class="nt">0</span><span class="err">│</span><span class="w"> </span><span class="nt">-</span><span class="err">│</span><span class="w"> </span><span class="o">=</span><span class="err">│</span><span class="nt">Bksp</span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w"></span>
+<span class="err">│</span><span class="w">  </span><span class="nt">R3</span><span class="o">:</span><span class="w">  </span><span class="nt">Tab</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="nt">Q</span><span class="err">│</span><span class="w"> </span><span class="nt">W</span><span class="err">│</span><span class="w"> </span><span class="nt">E</span><span class="err">│</span><span class="w"> </span><span class="nt">R</span><span class="err">│</span><span class="w"> </span><span class="nt">T</span><span class="err">│</span><span class="w"> </span><span class="nt">Y</span><span class="err">│</span><span class="w"> </span><span class="nt">U</span><span class="err">│</span><span class="w"> </span><span class="nt">I</span><span class="err">│</span><span class="w"> </span><span class="nt">O</span><span class="err">│</span><span class="w"> </span><span class="nt">P</span><span class="err">│</span><span class="w"> </span><span class="cp">[</span><span class="err">│</span> <span class="cp">]</span><span class="err">│</span><span class="w">  </span><span class="err">\</span><span class="w"> </span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w"></span>
+<span class="err">│</span><span class="w">  </span><span class="nt">R4</span><span class="o">:</span><span class="w"> </span><span class="nt">Caps</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="nt">A</span><span class="err">│</span><span class="w"> </span><span class="nt">S</span><span class="err">│</span><span class="w"> </span><span class="nt">D</span><span class="err">│</span><span class="w"> </span><span class="nt">F</span><span class="err">│</span><span class="w"> </span><span class="nt">G</span><span class="err">│</span><span class="w"> </span><span class="nt">H</span><span class="err">│</span><span class="w"> </span><span class="nt">J</span><span class="err">│</span><span class="w"> </span><span class="nt">K</span><span class="err">│</span><span class="w"> </span><span class="nt">L</span><span class="err">│</span><span class="w"> </span><span class="o">;</span><span class="err">│</span><span class="w"> </span><span class="err">&#39;│</span><span class="w"> </span><span class="nt">Enter</span><span class="w">  </span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w"></span>
+<span class="err">│</span><span class="w">  </span><span class="nt">R4</span><span class="o">:</span><span class="w"> </span><span class="nt">Shift</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="nt">Z</span><span class="err">│</span><span class="w"> </span><span class="nt">X</span><span class="err">│</span><span class="w"> </span><span class="nt">C</span><span class="err">│</span><span class="w"> </span><span class="nt">V</span><span class="err">│</span><span class="w"> </span><span class="nt">B</span><span class="err">│</span><span class="w"> </span><span class="nt">N</span><span class="err">│</span><span class="w"> </span><span class="nt">M</span><span class="err">│</span><span class="w"> </span><span class="o">,</span><span class="err">│</span><span class="w"> </span><span class="o">.</span><span class="err">│</span><span class="w"> </span><span class="o">/</span><span class="err">│</span><span class="w"> </span><span class="nt">Shift</span><span class="w">   </span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w"></span>
+<span class="err">│</span><span class="w">  </span><span class="nt">R4</span><span class="o">:</span><span class="w"> </span><span class="nt">Ctrl</span><span class="err">│</span><span class="nt">Win</span><span class="err">│</span><span class="nt">Alt</span><span class="err">│</span><span class="w">    </span><span class="nt">Spacebar</span><span class="w">    </span><span class="err">│</span><span class="nt">Alt</span><span class="err">│</span><span class="nt">Win</span><span class="err">│</span><span class="nt">App</span><span class="err">│</span><span class="nt">Ctrl</span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w"></span>
+<span class="err">└─────────────────────────────────────────────────────┘</span><span class="w"></span>
+</code></pre></div>
+
+<h4 id="612">6.1.2 角色主题的键帽分层策略</h4>
+<div class="codehilite"><pre><span></span><code>键帽分区等级（优先级从高到低）：
+┌──────────────────────────────────────────┐
+│  等级 1：个性旗舰键                        │
+│  • ESC 键：角色半身像/头像/核心符号        │
+│  • 空格键：角色全幅横构图案/场景            │
+│  • 回车键：角色标志性道具/纹章              │
+│  • WASD（游戏键）：方向指示/角色属性符号    │
+├──────────────────────────────────────────┤
+│  等级 2：主题修饰键                        │
+│  • Shift / Ctrl / Alt / Tab / Caps        │
+│  • 统一底色的纹样填充                      │
+│  • 字符可替换为角色相关符号                │
+├──────────────────────────────────────────┤
+│  等级 3：字母区（Alpha）                   │
+│  • 统一主题色底                            │
+│  • 标准字符 + 可选角色意象小装饰            │
+│  • 保证盲打可辨识度                       │
+├──────────────────────────────────────────┤
+│  等级 4：功能键 / 数字区                   │
+│  • 简化配色（同色系变体）                  │
+│  • 字符清晰优先                            │
+│  • 视觉上融入整体但不喧宾夺主              │
+└──────────────────────────────────────────┘
+</code></pre></div>
+
+<h3 id="62">6.2 色彩分布策略</h3>
+<h4 id="621">6.2.1 色适应评分模型</h4>
+<p>AI 自动对每套配色方案进行评分，辅助设计师决策：</p>
+<div class="codehilite"><pre><span></span><code>评分维度：
+  主题匹配度 (30%) ：配色是否准确传达角色意象
+  视觉平衡性 (25%) ：色块分布是否均匀、不偏沉
+  可读性      (25%) ：字符与底色对比度是否达标（WCAG AA）
+  制造可行性 (20%) ：色彩在热升华中是否可稳定还原
+</code></pre></div>
+
+<h4 id="622">6.2.2 推荐的键帽颜色分布模板</h4>
+<p>以 5 色方案为例：</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">87</span><span class="w"> </span><span class="n">键</span><span class="w"> </span><span class="n">TKL</span><span class="w"> </span><span class="n">颜色分布</span><span class="err">（</span><span class="n">推荐</span><span class="err">）：</span><span class="w"></span>
+<span class="err">┌─────────────────────────────────────────┐</span><span class="w"></span>
+<span class="err">│</span><span class="w"> </span><span class="n">主色</span><span class="w"> </span><span class="p">(</span><span class="n">P</span><span class="p">,</span><span class="w"> </span><span class="mf">35</span><span class="err">%</span><span class="p">)</span><span class="err">：</span><span class="n">字母区基础色</span><span class="w">              </span><span class="err">│</span><span class="w"></span>
+<span class="err">│</span><span class="w"> </span><span class="n">辅助色</span><span class="w"> </span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="mf">25</span><span class="err">%</span><span class="p">)</span><span class="err">：</span><span class="n">修饰键</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">功能区</span><span class="w">          </span><span class="err">│</span><span class="w"></span>
+<span class="err">│</span><span class="w"> </span><span class="n">强调色</span><span class="w"> </span><span class="p">(</span><span class="n">A1</span><span class="p">,</span><span class="w"> </span><span class="mf">15</span><span class="err">%</span><span class="p">)</span><span class="err">：</span><span class="n">个性键</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">特殊键</span><span class="w">       </span><span class="err">│</span><span class="w"></span>
+<span class="err">│</span><span class="w"> </span><span class="n">中性色</span><span class="w"> </span><span class="p">(</span><span class="n">A2</span><span class="p">,</span><span class="w"> </span><span class="mf">15</span><span class="err">%</span><span class="p">)</span><span class="err">：</span><span class="n">留白</span><span class="o">/</span><span class="n">高光</span><span class="o">/</span><span class="n">字符色</span><span class="w">       </span><span class="err">│</span><span class="w"></span>
+<span class="err">│</span><span class="w"> </span><span class="n">点缀色</span><span class="w"> </span><span class="p">(</span><span class="n">A3</span><span class="p">,</span><span class="w"> </span><span class="mf">10</span><span class="err">%</span><span class="p">)</span><span class="err">：</span><span class="n">装饰线条</span><span class="o">/</span><span class="n">纹理</span><span class="w">          </span><span class="err">│</span><span class="w"></span>
+<span class="err">└─────────────────────────────────────────┘</span><span class="w"></span>
+</code></pre></div>
+
+<h3 id="63">6.3 各键区设计详解</h3>
+<h4 id="631-esc">6.3.1 ESC 键设计（最高优先级个性键）</h4>
+<table>
+<thead>
+<tr>
+<th>设计方向</th>
+<th>适用角色类型</th>
+<th>复杂度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色头像/半身像</td>
+<td>高人气主角</td>
+<td>高</td>
+</tr>
+<tr>
+<td>核心符号放大</td>
+<td>标志性元素清晰的角色</td>
+<td>中</td>
+</tr>
+<tr>
+<td>角色瞳色特写</td>
+<td>眼睛有特色的角色</td>
+<td>中-高</td>
+</tr>
+<tr>
+<td>签名/文字</td>
+<td>角色签名或作品文字</td>
+<td>低</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prompt 示例（角色头像型 ESC 键）</strong>：</p>
+<div class="codehilite"><pre><span></span><code>professional macro photography of a single mechanical keyboard ESC keycap,
+OEM profile, PBT material, dye-sublimation print,
+featuring a chibi-style [角色名] portrait on the keycap surface,
+[色彩/风格描述] color scheme, clean composition,
+the character art fills 80% of the keycap top surface,
+soft studio lighting, shallow depth of field, ultra detailed texture,
+white seamless background, 8K, product photography style
+</code></pre></div>
+
+<h4 id="632">6.3.2 空格键设计（最宽的画布）</h4>
+<table>
+<thead>
+<tr>
+<th>设计方向</th>
+<th>适用场景</th>
+<th>设计策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>横构图场景</td>
+<td>角色有标志性场景/背景</td>
+<td>简化后蚀刻</td>
+</tr>
+<tr>
+<td>连续纹样</td>
+<td>服装花纹丰富</td>
+<td>纹样重复 + 渐变</td>
+</tr>
+<tr>
+<td>角色武器/道具横置</td>
+<td>武器有辨识度</td>
+<td>单色/双色矢量</td>
+</tr>
+<tr>
+<td>角色签名长条</td>
+<td>文字美观</td>
+<td>书法风格处理</td>
+</tr>
+</tbody>
+</table>
+<p><strong>空间限制</strong>：标准 6.25U 空格键宽度约 158mm，有效印刷区域约 150mm x 14mm，为狭长画幅，设计时避免复杂细节。</p>
+<p><strong>Prompt 示例（连续纹样型空格键）</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">top</span><span class="o">-</span><span class="nv">down</span> <span class="nv">view</span> <span class="nv">of</span> <span class="nv">a</span> <span class="nv">mechanical</span> <span class="nv">keyboard</span> <span class="nv">spacebar</span> <span class="nv">keycap</span>,
+<span class="mi">6</span>.<span class="mi">25</span><span class="nv">u</span> <span class="nv">size</span>, <span class="nv">OEM</span> <span class="nv">profile</span>,
+<span class="nv">surface</span> <span class="nv">decorated</span> <span class="nv">with</span> <span class="nv">repeating</span> <span class="nv">traditional</span> <span class="nv">Japanese</span> <span class="nv">pattern</span> 
+<span class="nv">derived</span> <span class="nv">from</span> [角色] <span class="nv">costume</span> <span class="nv">motif</span>, [主色] <span class="nv">and</span> [金色] <span class="nv">color</span> <span class="nv">scheme</span>,
+<span class="nv">continuous</span> <span class="nv">seamless</span> <span class="nv">pattern</span> <span class="nv">flowing</span> <span class="nv">from</span> <span class="nv">left</span> <span class="nv">to</span> <span class="nv">right</span>,
+<span class="nv">high</span><span class="o">-</span><span class="k">end</span> <span class="nv">artisan</span> <span class="nv">keycap</span> <span class="nv">style</span>, <span class="nv">precise</span> <span class="nv">geometric</span> <span class="nv">repetition</span>,
+<span class="nv">soft</span> <span class="nv">gradient</span> <span class="nv">edges</span>, <span class="nv">product</span> <span class="nv">photography</span>, <span class="mi">8</span><span class="nv">K</span> <span class="nv">detail</span>
+</code></pre></div>
+
+<h4 id="633-alpha">6.3.3 字母区（Alpha 键）设计</h4>
+<p>字母区是键帽中使用频率最高的区域，设计须权衡<strong>美观</strong>与<strong>功能性</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>建议</th>
+<th>避坑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底色</td>
+<td>使用主色(P)的统一色</td>
+<td>避免每个键不同色 → 干扰视觉</td>
+</tr>
+<tr>
+<td>字符</td>
+<td>使用中性色(A2)或强调色(A1)</td>
+<td>避免字符色与底色对比度 &lt; 3:1</td>
+</tr>
+<tr>
+<td>字体</td>
+<td>清晰无衬线字体优先</td>
+<td>避免过于花哨的艺术字体</td>
+</tr>
+<tr>
+<td>装饰</td>
+<td>不超过键面 15% 的极简装饰</td>
+<td>避免图案干扰字符辨识</td>
+</tr>
+</tbody>
+</table>
+<p><strong>字符替代方案</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>替代类型</th>
+<th>示例</th>
+<th>适用场景</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全角色文字</td>
+<td>WASD → 方向箭头符号</td>
+<td>游戏增强主题</td>
+<td>降低非游戏用户可用性</td>
+</tr>
+<tr>
+<td>关键键替换</td>
+<td>ESC 换为角色首字母</td>
+<td>个性化适度</td>
+<td>单键替换无伤大雅</td>
+</tr>
+<tr>
+<td>双字符</td>
+<td>原字符 + 小图标</td>
+<td>平衡美观与功能</td>
+<td>保证原字符清晰</td>
+</tr>
+</tbody>
+</table>
+<h4 id="634-modifier-keys">6.3.4 修饰键（Modifier Keys）设计</h4>
+<p>修饰键（Shift / Ctrl / Alt / Tab / Caps / Fn）是主题感的重要载体：</p>
+<div class="codehilite"><pre><span></span><code>Shift     Ctrl      Alt       Tab       Caps       Fn
+┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐
+│ Shift│ │ Ctrl │ │  Alt │ │  Tab │ │ Caps │ │  Fn  │
+│  ▓▓▓  │ │  ▓▓▓  │ │  ▓▓▓  │ │  ▓▓▓  │ │  ▓▓▓  │ │  ▓▓▓  │
+│ 纹样  │ │ 纹样  │ │ 纹样  │ │ 纹样  │ │ 纹样  │ │ 纹样  │
+└──────┘ └──────┘ └──────┘ └──────┘ └──────┘ └──────┘
+         统一辅助色(S)底 + 连续纹样/渐变
+</code></pre></div>
+
+<h3 id="64-prompt">6.4 Prompt 工程系统</h3>
+<h4 id="641-prompt">6.4.1 结构化 Prompt 模板</h4>
+<p>设计一套标准化的 Prompt 结构，保证输出质量稳定：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[场景类型] + [键帽规格] + [颜色方案] + [图案描述] + [风格限定] + [技术参数]</span><span class="w"></span>
+
+<span class="na">┌─────────────────────────────────────────────────────────────────┐</span><span class="w"></span>
+<span class="na">│ 场景类型    │ 产品拍摄 (product photography) / 渲染 (3D render) │</span><span class="w"></span>
+<span class="na">│ 键帽规格    │ 键位 + 高度（87 keys OEM profile PBT keycap）     │</span><span class="w"></span>
+<span class="na">│ 颜色方案    │ 主色/辅色/点缀色描述                                │</span><span class="w"></span>
+<span class="na">│ 图案描述    │ 图案内容 + 位置 + 大小                              │</span><span class="w"></span>
+<span class="na">│ 风格限定    │ 材质/光照/构图限定                                   │</span><span class="w"></span>
+<span class="na">│ 技术参数    │ 分辨率 + 画幅比 + 模型版本                           │</span><span class="w"></span>
+<span class="na">└─────────────────────────────────────────────────────────────────┘</span><span class="w"></span>
+</code></pre></div>
+
+<h4 id="642-prompt">6.4.2 风格分类 Prompt 模板库</h4>
+<blockquote>
+<p><strong>日系王道风（Jump 系热血角色）</strong></p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code><span class="n">professional</span><span class="w"> </span><span class="n">product</span><span class="w"> </span><span class="n">photography</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="o">[</span><span class="n">87</span><span class="o">]</span><span class="w"> </span><span class="n">keys</span><span class="w"> </span><span class="o">[</span><span class="n">OEM</span><span class="o">]</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span>
+<span class="o">[</span><span class="n">PBT</span><span class="o">]</span><span class="w"> </span><span class="n">mechanical</span><span class="w"> </span><span class="n">keyboard</span><span class="w"> </span><span class="n">keycap</span><span class="w"> </span><span class="k">set</span><span class="p">,</span><span class="w"> </span><span class="o">[</span><span class="n">RED/BLACK/YELLOW</span><span class="o">]</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="n">scheme</span><span class="p">,</span><span class="w"></span>
+<span class="n">inspired</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">shonen</span><span class="w"> </span><span class="n">anime</span><span class="w"> </span><span class="n">aesthetic</span><span class="p">,</span><span class="w"> </span><span class="n">high</span><span class="w"> </span><span class="n">contrast</span><span class="w"> </span><span class="k">dynamic</span><span class="w"> </span><span class="n">colors</span><span class="p">,</span><span class="w"></span>
+<span class="n">muscular</span><span class="o">/</span><span class="n">energetic</span><span class="w"> </span><span class="n">motifs</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">spacebar</span><span class="p">,</span><span class="w"> </span><span class="n">flame</span><span class="o">/</span><span class="n">lightning</span><span class="w"> </span><span class="n">abstract</span><span class="w"> </span><span class="n">patterns</span><span class="w"> </span><span class="k">on</span><span class="w"></span>
+<span class="n">modifier</span><span class="w"> </span><span class="n">keys</span><span class="p">,</span><span class="w"> </span><span class="n">bold</span><span class="w"> </span><span class="n">sans</span><span class="o">-</span><span class="n">serif</span><span class="w"> </span><span class="n">legends</span><span class="p">,</span><span class="w"> </span><span class="n">ultra</span><span class="w"> </span><span class="n">saturated</span><span class="w"> </span><span class="n">dye</span><span class="o">-</span><span class="n">sub</span><span class="w"> </span><span class="k">print</span><span class="p">,</span><span class="w"></span>
+<span class="n">dramatic</span><span class="w"> </span><span class="n">studio</span><span class="w"> </span><span class="n">lighting</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">strong</span><span class="w"> </span><span class="n">shadows</span><span class="p">,</span><span class="w"> </span><span class="k">action</span><span class="w"> </span><span class="n">figure</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="n">presentation</span><span class="p">,</span><span class="w"></span>
+<span class="n">macro</span><span class="w"> </span><span class="n">detail</span><span class="p">,</span><span class="w"> </span><span class="n">white</span><span class="w"> </span><span class="n">background</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="c1">--ar 16:9 --v 6.1</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>和风/典雅系（京都动画/Kyoani 风格）</strong></p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code><span class="n">cinematic</span><span class="w"> </span><span class="n">product</span><span class="w"> </span><span class="n">shot</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">mechanical</span><span class="w"> </span><span class="n">keyboard</span><span class="w"> </span><span class="n">keycap</span><span class="w"> </span><span class="k">set</span><span class="p">,</span><span class="w"></span>
+<span class="o">[</span><span class="n">87</span><span class="o">]</span><span class="w"> </span><span class="n">keys</span><span class="w"> </span><span class="o">[</span><span class="n">Cherry</span><span class="o">]</span><span class="w"> </span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="o">[</span><span class="n">warm beige + crimson + gold</span><span class="o">]</span><span class="w"> </span><span class="n">palette</span><span class="p">,</span><span class="w"></span>
+<span class="n">Japanese</span><span class="w"> </span><span class="n">traditional</span><span class="w"> </span><span class="n">arts</span><span class="w"> </span><span class="n">inspiration</span><span class="p">,</span><span class="w"> </span><span class="n">kimono</span><span class="w"> </span><span class="n">textile</span><span class="w"> </span><span class="n">patterns</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">keycap</span><span class="w"></span>
+<span class="n">textures</span><span class="p">,</span><span class="w"> </span><span class="n">subtle</span><span class="w"> </span><span class="n">gradient</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="n">keys</span><span class="p">,</span><span class="w"> </span><span class="n">gold</span><span class="w"> </span><span class="n">foil</span><span class="w"> </span><span class="n">texture</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">accent</span><span class="w"> </span><span class="n">keys</span><span class="p">,</span><span class="w"></span>
+<span class="n">elegant</span><span class="w"> </span><span class="n">serif</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">brush</span><span class="o">-</span><span class="n">style</span><span class="w"> </span><span class="n">legends</span><span class="p">,</span><span class="w"> </span><span class="n">soft</span><span class="w"> </span><span class="k">natural</span><span class="w"> </span><span class="k">window</span><span class="w"> </span><span class="n">lighting</span><span class="p">,</span><span class="w"></span>
+<span class="n">wabi</span><span class="o">-</span><span class="n">sabi</span><span class="w"> </span><span class="n">aesthetic</span><span class="p">,</span><span class="w"> </span><span class="n">premium</span><span class="w"> </span><span class="n">collector</span><span class="w"> </span><span class="n">unboxing</span><span class="w"> </span><span class="n">photography</span><span class="w"> </span><span class="n">style</span><span class="p">,</span><span class="w"></span>
+<span class="k">depth</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">field</span><span class="p">,</span><span class="w"> </span><span class="n">tatami</span><span class="w"> </span><span class="n">mat</span><span class="w"> </span><span class="n">background</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="n">K</span><span class="w"> </span><span class="n">detail</span><span class="w"></span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>科幻/赛博朋克风</strong></p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code><span class="n">cyberpunk</span><span class="w"> </span><span class="n">themed</span><span class="w"> </span><span class="n">mechanical</span><span class="w"> </span><span class="n">keyboard</span><span class="w"> </span><span class="n">keycap</span><span class="w"> </span><span class="k">set</span><span class="w"> </span><span class="n">product</span><span class="w"> </span><span class="n">photography</span><span class="p">,</span><span class="w"></span>
+<span class="o">[</span><span class="n">87</span><span class="o">]</span><span class="w"> </span><span class="n">keys</span><span class="w"> </span><span class="o">[</span><span class="n">SA</span><span class="o">]</span><span class="w"> </span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="o">[</span><span class="n">neon purple + cyan + dark charcoal</span><span class="o">]</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="n">scheme</span><span class="p">,</span><span class="w"></span>
+<span class="n">glowing</span><span class="w"> </span><span class="n">edge</span><span class="o">-</span><span class="n">lit</span><span class="w"> </span><span class="n">keycaps</span><span class="p">,</span><span class="w"> </span><span class="n">circuit</span><span class="w"> </span><span class="n">board</span><span class="w"> </span><span class="n">pattern</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">spacebar</span><span class="p">,</span><span class="w"></span>
+<span class="n">hexagon</span><span class="w"> </span><span class="n">grid</span><span class="w"> </span><span class="n">texture</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="n">keys</span><span class="p">,</span><span class="w"> </span><span class="n">holographic</span><span class="w"> </span><span class="n">shimmer</span><span class="w"> </span><span class="n">effect</span><span class="p">,</span><span class="w"></span>
+<span class="n">futuristic</span><span class="w"> </span><span class="n">sci</span><span class="o">-</span><span class="n">fi</span><span class="w"> </span><span class="n">display</span><span class="w"> </span><span class="n">font</span><span class="p">,</span><span class="w"> </span><span class="n">RGB</span><span class="w"> </span><span class="n">backlight</span><span class="w"> </span><span class="n">compatible</span><span class="w"> </span><span class="n">translucent</span><span class="w"> </span><span class="n">legends</span><span class="p">,</span><span class="w"></span>
+<span class="n">dark</span><span class="w"> </span><span class="n">moody</span><span class="w"> </span><span class="n">studio</span><span class="w"> </span><span class="n">lighting</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">neon</span><span class="w"> </span><span class="n">accent</span><span class="w"> </span><span class="n">lights</span><span class="p">,</span><span class="w"> </span><span class="n">rain</span><span class="w"> </span><span class="n">reflections</span><span class="p">,</span><span class="w"></span>
+<span class="n">high</span><span class="w"> </span><span class="n">contrast</span><span class="p">,</span><span class="w"> </span><span class="n">blade</span><span class="w"> </span><span class="n">runner</span><span class="w"> </span><span class="n">aesthetic</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="n">K</span><span class="w"> </span><span class="n">ultra</span><span class="w"> </span><span class="n">detailed</span><span class="w"></span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>萌系/可爱风（Kawaii 风格）</strong></p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code><span class="n">cute</span><span class="w"> </span><span class="n">kawaii</span><span class="w"> </span><span class="n">mechanical</span><span class="w"> </span><span class="n">keyboard</span><span class="w"> </span><span class="n">keycap</span><span class="w"> </span><span class="k">set</span><span class="p">,</span><span class="w"> </span><span class="o">[</span><span class="n">61</span><span class="o">]</span><span class="w"> </span><span class="n">keys</span><span class="w"> </span><span class="o">[</span><span class="n">OEM</span><span class="o">]</span><span class="w"> </span><span class="n">profile</span><span class="p">,</span><span class="w"></span>
+<span class="o">[</span><span class="n">pastel pink + mint + lavender</span><span class="o">]</span><span class="w"> </span><span class="n">candy</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="n">palette</span><span class="p">,</span><span class="w"></span>
+<span class="n">adorable</span><span class="w"> </span><span class="n">chibi</span><span class="w"> </span><span class="k">character</span><span class="w"> </span><span class="n">illustrations</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">ESC</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">Enter</span><span class="w"> </span><span class="n">keys</span><span class="p">,</span><span class="w"></span>
+<span class="n">star</span><span class="o">/</span><span class="n">candy</span><span class="o">/</span><span class="n">flower</span><span class="w"> </span><span class="n">motifs</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">spacebar</span><span class="p">,</span><span class="w"> </span><span class="n">rounded</span><span class="w"> </span><span class="n">soft</span><span class="w"> </span><span class="n">aesthetic</span><span class="p">,</span><span class="w"></span>
+<span class="n">matte</span><span class="w"> </span><span class="n">PBT</span><span class="w"> </span><span class="n">texture</span><span class="p">,</span><span class="w"> </span><span class="n">sweet</span><span class="w"> </span><span class="n">dessert</span><span class="o">-</span><span class="ow">like</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="n">scheme</span><span class="p">,</span><span class="w"></span>
+<span class="n">bright</span><span class="w"> </span><span class="n">airy</span><span class="w"> </span><span class="n">studio</span><span class="w"> </span><span class="n">lighting</span><span class="p">,</span><span class="w"> </span><span class="n">pink</span><span class="w"> </span><span class="n">seamless</span><span class="w"> </span><span class="n">background</span><span class="p">,</span><span class="w"></span>
+<span class="n">macro</span><span class="w"> </span><span class="n">food</span><span class="o">-</span><span class="n">photography</span><span class="w"> </span><span class="n">style</span><span class="w"> </span><span class="n">lighting</span><span class="w"> </span><span class="p">(</span><span class="n">but</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">keycaps</span><span class="p">),</span><span class="w"></span>
+<span class="n">extra</span><span class="w"> </span><span class="n">soft</span><span class="w"> </span><span class="n">shadows</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="n">K</span><span class="w"> </span><span class="n">detail</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">D</span><span class="w"> </span><span class="n">render</span><span class="w"> </span><span class="n">style</span><span class="w"></span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>暗黑/哥特风</strong></p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code><span class="n">dark</span><span class="w"> </span><span class="n">gothic</span><span class="w"> </span><span class="n">luxury</span><span class="w"> </span><span class="n">mechanical</span><span class="w"> </span><span class="n">keyboard</span><span class="w"> </span><span class="n">keycap</span><span class="w"> </span><span class="k">set</span><span class="p">,</span><span class="w"></span>
+<span class="o">[</span><span class="n">87</span><span class="o">]</span><span class="w"> </span><span class="n">keys</span><span class="w"> </span><span class="o">[</span><span class="n">ASA</span><span class="o">]</span><span class="w"> </span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="o">[</span><span class="n">matte black + blood red + aged gold</span><span class="o">]</span><span class="w"> </span><span class="n">palette</span><span class="p">,</span><span class="w"></span>
+<span class="n">Victorian</span><span class="w"> </span><span class="n">ornamental</span><span class="w"> </span><span class="n">patterns</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">modifier</span><span class="w"> </span><span class="n">keys</span><span class="p">,</span><span class="w"> </span><span class="n">stained</span><span class="w"> </span><span class="n">glass</span><span class="w"> </span><span class="n">style</span><span class="w"></span>
+<span class="n">art</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">ESC</span><span class="w"> </span><span class="k">key</span><span class="p">,</span><span class="w"> </span><span class="n">metallic</span><span class="w"> </span><span class="n">bronze</span><span class="w"> </span><span class="n">ink</span><span class="w"> </span><span class="n">texture</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">legends</span><span class="p">,</span><span class="w"></span>
+<span class="n">cathedral</span><span class="w"> </span><span class="k">window</span><span class="w"> </span><span class="n">rose</span><span class="w"> </span><span class="n">motif</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">spacebar</span><span class="p">,</span><span class="w"> </span><span class="n">dark</span><span class="w"> </span><span class="n">academia</span><span class="w"> </span><span class="n">aesthetic</span><span class="p">,</span><span class="w"></span>
+<span class="n">dramatic</span><span class="w"> </span><span class="n">chiaroscuro</span><span class="w"> </span><span class="n">lighting</span><span class="p">,</span><span class="w"> </span><span class="n">candlelit</span><span class="w"> </span><span class="n">mood</span><span class="p">,</span><span class="w"> </span><span class="n">velvet</span><span class="w"> </span><span class="n">texture</span><span class="w"> </span><span class="n">background</span><span class="p">,</span><span class="w"></span>
+<span class="n">premium</span><span class="w"> </span><span class="n">artisan</span><span class="w"> </span><span class="n">collection</span><span class="w"> </span><span class="n">style</span><span class="p">,</span><span class="w"> </span><span class="n">ultra</span><span class="w"> </span><span class="n">detailed</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="n">K</span><span class="w"></span>
+</code></pre></div>
+
+<h4 id="643">6.4.3 构图参数卡片</h4>
+<table>
+<thead>
+<tr>
+<th>设计产出</th>
+<th>画幅比</th>
+<th>建议分辨率</th>
+<th>焦点设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全键套装整体图</td>
+<td>16:9 (横向)</td>
+<td>3840 x 2160</td>
+<td>全键盘居中，45度角</td>
+</tr>
+<tr>
+<td>俯视布局图</td>
+<td>1:1 或 4:3</td>
+<td>2048 x 2048</td>
+<td>正上方俯拍，无透视</td>
+</tr>
+<tr>
+<td>个性键帽特写</td>
+<td>1:1 (方形)</td>
+<td>1024 x 1024</td>
+<td>单键居中，微距</td>
+</tr>
+<tr>
+<td>空格键横构图</td>
+<td>3:1 (细长)</td>
+<td>2048 x 682</td>
+<td>横贯画面的空格</td>
+</tr>
+<tr>
+<td>光线对比图</td>
+<td>16:9</td>
+<td>3840 x 2160</td>
+<td>一半正常光一半RGB光</td>
+</tr>
+</tbody>
+</table>
+<h3 id="65">6.5 设计审稿输出规范</h3>
+<p>每套设计方案最终交付以下审稿材料：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">设计确认包</span><span class="w"> </span><span class="o">/</span><span class="w"></span>
+<span class="err">├──</span><span class="w"> </span><span class="mi">00</span><span class="n">_设计说明书</span><span class="o">.</span><span class="n">pdf</span><span class="w">           </span><span class="c1"># 设计理念 + 角色分析简述</span><span class="w"></span>
+<span class="err">├──</span><span class="w"> </span><span class="mi">01</span><span class="n">_配色方案</span><span class="w"> </span><span class="o">/</span><span class="w"></span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="n">option_A_color_chart</span><span class="o">.</span><span class="n">png</span><span class="w"> </span><span class="c1"># 3 套方案色卡</span><span class="w"></span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="n">option_B_color_chart</span><span class="o">.</span><span class="n">png</span><span class="w"></span>
+<span class="err">│</span><span class="w">   </span><span class="err">└──</span><span class="w"> </span><span class="n">option_C_color_chart</span><span class="o">.</span><span class="n">png</span><span class="w"></span>
+<span class="err">├──</span><span class="w"> </span><span class="mi">02</span><span class="n">_全键效果</span><span class="w"> </span><span class="o">/</span><span class="w"></span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="n">top_view</span><span class="o">.</span><span class="n">png</span><span class="w">             </span><span class="c1"># 俯视全键效果</span><span class="w"></span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="n">angle_45deg</span><span class="o">.</span><span class="n">png</span><span class="w">          </span><span class="c1"># 45 度标准渲染</span><span class="w"></span>
+<span class="err">│</span><span class="w">   </span><span class="err">└──</span><span class="w"> </span><span class="n">side_profile</span><span class="o">.</span><span class="n">png</span><span class="w">         </span><span class="c1"># 侧面</span><span class="w"></span>
+<span class="err">├──</span><span class="w"> </span><span class="mi">03</span><span class="n">_个性键详情</span><span class="w"> </span><span class="o">/</span><span class="w"></span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="n">ESC_key_design</span><span class="o">.</span><span class="n">png</span><span class="w">       </span><span class="c1"># 含 3 个 variant</span><span class="w"></span>
+<span class="err">│</span><span class="w">   </span><span class="err">├──</span><span class="w"> </span><span class="n">SPACEBAR_design</span><span class="o">.</span><span class="n">png</span><span class="w"></span>
+<span class="err">│</span><span class="w">   </span><span class="err">└──</span><span class="w"> </span><span class="n">ENTER_WASD_set</span><span class="o">.</span><span class="n">png</span><span class="w"></span>
+<span class="err">├──</span><span class="w"> </span><span class="mi">04</span><span class="n">_配色评分报告</span><span class="o">.</span><span class="n">pdf</span><span class="w">          </span><span class="c1"># 色适应评分 + 对比度检测</span><span class="w"></span>
+<span class="err">└──</span><span class="w"> </span><span class="mi">05</span><span class="n">_设计评审清单</span><span class="o">.</span><span class="n">md</span><span class="w">           </span><span class="c1"># 逐项自检</span><span class="w"></span>
+</code></pre></div>
+
+<h3 id="66">6.6 设计评审清单（自检用）</h3>
+<ul>
+<li>[ ] 整体配色是否准确反映了角色的核心色调？</li>
+<li>[ ] 字母区的字符是否在 3 米外可清晰辨认？</li>
+<li>[ ] 底色与字符的对比度是否 &gt;= 4.5:1（WCAG AA 标准）？</li>
+<li>[ ] 个性键图案是否在 15mm x 15mm 的有限区域内可辨识？</li>
+<li>[ ] 空格键的横构图案是否有效利用了狭长空间？</li>
+<li>[ ] 修饰键的设计语言是否统一（纹样/渐变风格一致）？</li>
+<li>[ ] 所有颜色是否有 Pantone 或 CMYK 标注？</li>
+<li>[ ] 设计考虑了热升华的最小线宽限制（&gt;= 0.3mm）？</li>
+<li>[ ] 如有背光需求，透光部位是否标注清晰？</li>
+<li>[ ] 设计方案是否有 2-3 个可选变体供选择？</li>
+<li>[ ] 设计风格是否在不同键区之间保持了视觉连贯性？</li>
+<li>[ ] 个性键是否过于复杂导致制造良率风险？</li>
+</ul>
+<hr />
+<h2 id="7">7. 模块三：技术文件生成管线</h2>
+<h3 id="71">7.1 输入输出概述</h3>
+<p><strong>输入</strong>：概念渲染图 + 配列规格 + 角色矢量符号</p>
+<p><strong>输出</strong>：工厂可直接开工的标准文件包</p>
+<h3 id="72">7.2 键帽模板匹配</h3>
+<p>标准 OEM 高度键帽的 R1-R4 排角：</p>
+<table>
+<thead>
+<tr>
+<th>排</th>
+<th>倾角</th>
+<th>典型键</th>
+<th>设计注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>14.4</td>
+<td>ESC / F1-F12</td>
+<td>顶面倾斜最大，图案垂直压缩约 10%</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>6.4</td>
+<td>Tab / QWERTY 上排</td>
+<td>中等倾斜，图案变形较小</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>6.4</td>
+<td>Caps / ASDF 中排</td>
+<td>与 R2 同角度</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>4.1</td>
+<td>Shift / ZXCV 下排</td>
+<td>接近平面，图案还原度最高</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73">7.3 热升华文件技术要求</h3>
+<ul>
+<li><strong>单键分辨率</strong>：&gt;= 600 DPI（推荐 1200 DPI）</li>
+<li><strong>文件格式</strong>：AI / EPS / PDF（矢量优先）</li>
+<li><strong>颜色模式</strong>：CMYK（非 RGB）</li>
+<li><strong>套版标记</strong>：每颗键帽的中心十字定位线</li>
+<li><strong>出血线</strong>：图案超出键帽边缘 0.5-1.0mm</li>
+</ul>
+<h3 id="74">7.4 分色逻辑</h3>
+<table>
+<thead>
+<tr>
+<th>图层名</th>
+<th>内容</th>
+<th>印刷色数</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>整体底色</td>
+<td>1-2 色</td>
+<td>白色为底色时不印刷</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>图案主层</td>
+<td>2-4 色</td>
+<td>热升华的核心层</td>
+</tr>
+<tr>
+<td>Legends</td>
+<td>字符层</td>
+<td>1-2 色</td>
+<td>套印在 Pattern 层之上</td>
+</tr>
+<tr>
+<td>Highlights</td>
+<td>高光/特殊效果</td>
+<td>1 色</td>
+<td>可选</td>
+</tr>
+</tbody>
+</table>
+<h3 id="75">7.5 输出文件包结构</h3>
+<div class="codehilite"><pre><span></span><code>keycap_production_pack/
+├── 00_规格说明.pdf              # 配列、高度、材质、工艺说明
+├── 01_key_layout/
+│   ├── 87key_TKL_full.ai       # 全布局源文件
+│   └── 87key_TKL_full.png      # 全键位预览
+├── 02_individual_keys/
+│   ├── ESC/
+│   │   ├── ESC_R1.ai           # 矢量源文件
+│   │   ├── ESC_R1_cmyk.png     # CMYK 预览
+│   │   └── ESC_R1_cutline.dxf  # 切割线
+│   ├── SPACE_BAR/
+│   │   ├── SPACE_R4.ai
+│   │   ├── SPACE_R4_cmyk.png
+│   │   └── SPACE_R4_cutline.dxf
+│   ├── ENTER/
+│   │   └── ...
+│   ├── WASD_set/               # 4 颗一组
+│   └── ALPHAS/                 # 字母区统一文件
+├── 03_color_specs/
+│   ├── pantone_reference.pdf   # Pantone 色卡对照
+│   ├── cmyk_values.csv         # 逐色 CMYK 值
+│   └── color_chart.png         # 色卡预览
+└── 04_renders/                 # 概念渲染图参考
+    ├── concept_front.png
+    ├── concept_45deg.png
+    └── reference_images/
+</code></pre></div>
+
+<hr />
+<h2 id="8">8. 模块四：工厂对接协议</h2>
+<h3 id="81">8.1 沟通话术模板</h3>
+<div class="codehilite"><pre><span></span><code>主题：AI 辅助设计的二次元主题键帽打样需求
+
+尊敬的 [工厂名称]：
+
+我们正在开发一款 [角色主题] 主题机械键盘键帽套装，
+配列为 [87键 TKL / 104键 Full]，键帽高度为 [OEM/Cherry]，
+材质建议 [PBT + 热升华 / ABS + 双色注塑]。
+
+附件为我们的设计文件包，包含：
+1. 全键位布局图 (AI 格式)
+2. 每颗键帽的分色文件
+3. Pantone 色卡参考
+4. 概念渲染效果图
+
+请评估以下内容：
+- 是否可基于 AI 生成的矢量文件直接制版？
+- 贵厂的热升华/注塑设备所能达到的最小线宽？
+- 打样周期和费用？
+- 批量生产的 MOQ 和单价区间？
+
+期待您的回复！
+</code></pre></div>
+
+<h3 id="82">8.2 文件自检清单</h3>
+<ul>
+<li>[ ] 所有键帽尺寸符合 OEM/Cherry 标准</li>
+<li>[ ] 每个键帽文件标注了排数（R1/R2/R3/R4）</li>
+<li>[ ] 颜色模式已转为 CMYK</li>
+<li>[ ] 提供了 300 DPI 以上的参考图</li>
+<li>[ ] 字体已转曲（Outlined）</li>
+<li>[ ] Pantone 编码标注清晰</li>
+<li>[ ] 个性键帽标注了模具注意事项</li>
+<li>[ ] 配列图与工厂模具匹配</li>
+</ul>
+<h3 id="83">8.3 推荐工厂清单</h3>
+<table>
+<thead>
+<tr>
+<th>工厂</th>
+<th>地点</th>
+<th>核心优势</th>
+<th>起订量</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>东莞科烁科技 (Couso)</td>
+<td>东莞</td>
+<td>月产 5 万+，交期 96% 准时</td>
+<td>264 颗</td>
+<td>批量订单</td>
+</tr>
+<tr>
+<td>南京富瑞奇 (Forrich)</td>
+<td>南京</td>
+<td>主题热升华设计强，RGB 兼容</td>
+<td>1 颗起</td>
+<td>小批量/打样</td>
+</tr>
+<tr>
+<td>Keyreative (键设局)</td>
+<td>香港/内地</td>
+<td>热升华+混合工艺，KAT 高度</td>
+<td>视项目定</td>
+<td>高端定制</td>
+</tr>
+<tr>
+<td>东莞金裕腾五金</td>
+<td>东莞</td>
+<td>1 颗起订</td>
+<td>1 颗</td>
+<td>单颗测试</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-ai">9. 模块五：AI 质检辅助系统</h2>
+<h3 id="91">9.1 功能设计</h3>
+<ol>
+<li><strong>色差自动检测</strong>：拍照 $\rightarrow$ AI 比对设计色值与实物 $\rightarrow$ 输出 $\Delta E$ 报告</li>
+<li><strong>图案偏移检测</strong>：模板匹配检测印刷是否居中（误差 &lt; 0.2mm）</li>
+<li><strong>表面缺陷识别</strong>：CNN 分类器检测气泡、划痕、杂质</li>
+</ol>
+<h3 id="92">9.2 实现路径</h3>
+<ul>
+<li>初期：人工质检为主，AI 提供参考报告</li>
+<li>后期：集成视觉检测摄像头，产线实时抽检</li>
+</ul>
+<hr />
+<h2 id="10">10. 成本估算</h2>
+<h3 id="101">10.1 设计阶段成本（一次性）</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>预估费用</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 工具订阅</td>
+<td>\$40-60</td>
+<td>Midjourney (\$30/月) + ChatGPT (\$20/月)</td>
+</tr>
+<tr>
+<td>Adobe 创意云</td>
+<td>\$55/月</td>
+<td>PS + AI</td>
+</tr>
+<tr>
+<td>设计师审稿工时</td>
+<td>\$200-500</td>
+<td>按需外包或自有时长</td>
+</tr>
+<tr>
+<td>Meshy 3D 模型（可选）</td>
+<td>\$15-30</td>
+<td>如需 3D 个性键帽预览</td>
+</tr>
+<tr>
+<td>合计（首月）</td>
+<td><strong>~\$300-650</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="102">10.2 制造阶段成本</h3>
+<table>
+<thead>
+<tr>
+<th>批量</th>
+<th>工艺</th>
+<th>单价范围</th>
+<th>87 键套总价</th>
+<th>104 键套总价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打样 (3-5颗)</td>
+<td>热升华</td>
+<td>\$2-5/颗</td>
+<td>--</td>
+<td>--</td>
+</tr>
+<tr>
+<td>小批 (50-100套)</td>
+<td>热升华</td>
+<td>\$0.35-0.45/颗</td>
+<td>\$30-40</td>
+<td>\$36-47</td>
+</tr>
+<tr>
+<td>中批 (200-500套)</td>
+<td>热升华</td>
+<td>\$0.18-0.30/颗</td>
+<td>\$16-26</td>
+<td>\$19-31</td>
+</tr>
+<tr>
+<td>大批 (&gt;500套)</td>
+<td>双色注塑</td>
+<td>\$0.20-0.50/颗</td>
+<td>\$17-44</td>
+<td>\$21-52</td>
+</tr>
+</tbody>
+</table>
+<p><em>注：以上为裸键帽成本，不含包装、物流、开模费。</em></p>
+<h3 id="103">10.3 开模费用</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>费用</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准 OEM 键帽模具</td>
+<td>\$300-800</td>
+<td>已有模具，只需调整</td>
+</tr>
+<tr>
+<td>个性键帽新模具</td>
+<td>\$800-2000</td>
+<td>全新形状 + 纹路</td>
+</tr>
+<tr>
+<td>双色注塑模具</td>
+<td>\$1500-5000</td>
+<td>复杂分色</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11_1">11. 风险与应对</h2>
+<h3 id="111">11.1 风险矩阵</h3>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>应对策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 生成图与实物色差过大</td>
+<td>中</td>
+<td>高</td>
+<td>打样阶段严格签色；加入工厂色彩配置文件</td>
+</tr>
+<tr>
+<td>工厂不接收 AI 设计文件</td>
+<td>低</td>
+<td>高</td>
+<td>前期筛选兼容工厂；文件经人工润色</td>
+</tr>
+<tr>
+<td>设计图案在曲面键帽上变形</td>
+<td>中</td>
+<td>中</td>
+<td>使用曲率模板验证；R1-R4 分别测试</td>
+</tr>
+<tr>
+<td>热升华色彩饱和度不达标</td>
+<td>中</td>
+<td>中</td>
+<td>要求色彩打样 chart；AI 预留饱和度余量</td>
+</tr>
+<tr>
+<td>批量色差漂移</td>
+<td>低</td>
+<td>中</td>
+<td>AI 辅助巡查，每批次抽检 $\Delta E$</td>
+</tr>
+<tr>
+<td>MOQ 过高致库存积压</td>
+<td>中</td>
+<td>高</td>
+<td>小批量起订，选低 MOQ 工厂</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112">11.2 关键技术风险：曲面映射</h3>
+<p><strong>问题</strong>：AI 渲染图的平面图案映射到 3D 曲面键帽时产生视差变形。</p>
+<p><strong>解决方案</strong>：<br />
+1. 使用工厂提供的键帽展开图模板（DXF），在展开图上直接设计<br />
+2. 关键图案区（个性键帽）预留 2-3mm 安全边距<br />
+3. 打样确认变形量后，反向修正 AI 生成的矢量文件<br />
+4. 在 Midjourney Prompt 中约束键帽 45 度视角</p>
+<h3 id="113">11.3 知识产权风险</h3>
+<ul>
+<li><strong>角色版权</strong>：受版权保护的二次元角色需确认使用目的（个人 vs 商业）</li>
+<li><strong>AI 生成版权</strong>：AI 设计在多数司法管辖区可受版权保护（需人类创造性输入）</li>
+<li><strong>建议</strong>：初期以个人/小团队自用为目的；商业化需联系版权方获取授权</li>
+</ul>
+<hr />
+<h2 id="12_1">12. 附录：工具链与资源清单</h2>
+<h3 id="121-ai">12.1 AI 设计工具栈</h3>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>费用</th>
+<th>推荐度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Midjourney v6.1</td>
+<td>概念渲染图生成</td>
+<td>\$30/月</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Adobe Photoshop 2025+</td>
+<td>精修/排版/动作</td>
+<td>\$55/月</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Adobe Illustrator 2025+</td>
+<td>矢量文件输出</td>
+<td>同上</td>
+<td>5</td>
+</tr>
+<tr>
+<td>ComfyUI + SD XL</td>
+<td>图生图 + ControlNet</td>
+<td>免费</td>
+<td>4</td>
+</tr>
+<tr>
+<td>GPT-4o / Claude</td>
+<td>特征分析 + Prompt 优化</td>
+<td>\$20/月</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Meshy</td>
+<td>3D 键帽模型生成</td>
+<td>按量计费</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Vectorizer.AI</td>
+<td>位图转矢量</td>
+<td>按量/月费</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122">12.2 开源/免费替代</h3>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>免费方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图像生成</td>
+<td>Stable Diffusion + ComfyUI (本地)</td>
+</tr>
+<tr>
+<td>矢量编辑</td>
+<td>Inkscape</td>
+</tr>
+<tr>
+<td>位图编辑</td>
+<td>GIMP + Krita</td>
+</tr>
+<tr>
+<td>批量处理</td>
+<td>Python + Pillow + CairoSVG</td>
+</tr>
+<tr>
+<td>3D 预览</td>
+<td>Blender</td>
+</tr>
+</tbody>
+</table>
+<h3 id="123">12.3 实施路线图</h3>
+<div class="codehilite"><pre><span></span><code>周次   0  1  2  3  4  5  6  7  8  9  10
+      │  │  │  │  │  │  │  │  │  │  │
+阶段零  ██
+基础建设
+      │  │  │  │  │  │  │  │  │  │  │
+第一阶段 ██████
+角色提取
+      │  │  │  │  │  │  │  │  │  │  │
+第二阶段    ██████████
+概念设计
+      │  │  │  │  │  │  │  │  │  │  │
+第三阶段          ██████████
+技术文件
+      │  │  │  │  │  │  │  │  │  │  │
+第四阶段                   ██████████
+打样量产
+      │  │  │  │  │  │  │  │  │  │  │
+</code></pre></div>
+
+<blockquote>
+<p><strong>总工期预估</strong>：8-10 周（从角色确定到成品交付）<br />
+<strong>最小可行投入</strong>：\$500-1000（设计阶段）+ 制造费按批量计算</p>
+</blockquote>
+<hr />
+<p><em>本计划书由 AI 辅助撰写，内容基于 2026 年 5 月的行业信息。方案 A（AI 设计 + 传统制造）已确定为当前最优路线。如需推动到执行阶段，建议从阶段零（确定角色和键帽规格）开始，逐级推进。</em></p>
+</body>
+</html>
